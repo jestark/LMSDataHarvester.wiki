@@ -1,7 +1,8 @@
 Once the data has been extracted from the moodle database, it needs to be stored in two separate databases.  All of the actual data will be anonymized and stored in the "Course" database.  The user database keeps the information needed to identify a student in the "Course" database.  Since the data stored in the course database comes from sources other than the moodle, the identifying data needs to be kept until all of the data from the various sources involved has been entered into the "Course" database.  Once all of the data for a given student has been entered, the identifying data should be purged from the user database.
 
 # Database Schema Design
-![Entity-Relationship Diagram](http://github.com/jestark/LMSDataHarvester/blob/master/doc/ER-Diagram.svg)
+
+![Entity-Relationship Diagram](https://github.com/jestark/LMSDataHarvester/blob/master/doc/ER-Diagram.png)
 
  1. Complete referential integrity
  1. Fully normalized
