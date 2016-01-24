@@ -84,10 +84,18 @@ Information on the course offerings.
 --------- | -------- | ---------------
 ID        | Integer  | Auto-incrementing Primary Key
 Name      | String   | Name of the course
-Semester  | ENUM     | Semester in which the course was offered (F, S, W)
+Semester  | Integer  | Foreign key to the ID field of the Course_Semester table
 Year      | Integer  | Year in which the course was offered
 
-**Note:** __Semester__ is implemented as an ENUM type with the values ('WINTER', 'SPRING', 'FALL'). 
+### Course_Semester
+The semester in which a course is offered.
+
+**Field** | **Type** | **Description**
+--------- | -------- | ---------------
+ID        | Integer  | Auto-incrementing Primary Key
+Name      | String   | Name of the Semester
+
+**Note:** This table represents an enumeration, with the values: FALL, WINTER and SPRING.
 
 ### Activity
 All of the components that can make up a course.
@@ -116,16 +124,6 @@ The list of actions that can be performed, with the corresponding module.
 ID        | Integer  | Auto-incrementing Primary Key
 Name      | String   | Name of the action (corresponding to the moodle log)
 
-### Activity_Action_Map
-Relationship table for the many-to-many mapping between Activity and Activity_Action
-
-**Field**   | **Type** | **Description**
------------ | -------- | ---------------
-Activity_ID | Integer  | Foreign Key to the ID field of the Activity table
-Action_ID   | Integer  | Foreign Key to the ID field of the Activity_Action table
-
-**Note:** As a relationship table, both Activity_ID and Action_ID will form a composite primary key
-
 ### Activity_Instance
 All of the components of a particular course.
 
@@ -146,6 +144,7 @@ The list of participants in a course.
 ID        | Integer  | Random integer value, Primary Key
 Course_ID | Integer  | Foreign Key to the ID field of the Course table
 Role_ID   | Integer  | Foreign Key to the ID field of the Enrolment_Role table
+Grade     | Integer  | The student's final grade in the course
 Usable    | Boolean  | Indicator if the student has given permission to use their data
 
 **Note:** The ID field of the enrolment table must be randomly generated with a large range in order to obscure the identity of the participant represented by the enrolment.
@@ -169,14 +168,6 @@ Grade        | Integer  | The students grade for the item
 
 **Note:** The enrolment id and the instance id form a composite primary key for this table.
 
-### Enrolment_Final_Grade
-Final grades for all of the students in each of the courses.
-
-**Field**    | **Type** | **Description**
------------- | -------- | ---------------
-Enrolment_ID | Integer  | Foreign Key to the ID field of the Enrolments table
-Grade        | Integer  | The student's final grade in the course
-
 ### Log
 All actions recorded for a particular participant and an instance of an activity.
 
@@ -186,15 +177,16 @@ ID           | Integer  | Auto-incrementing Primary Key
 Enrolment_ID | Integer  | Foreign Key to the ID field of the Enrolment table
 Instance_ID  | Integer  | Foreign Key to the ID field of the Activity_Instance table
 Action_ID    | Integer  | Foreign Key to the ID field of the Activity_Action table
+Network_ID   | Integer  | Foreign Key to the ID field of the Log_Network table
 Time         | Time     | Time (including the date) at which the action was performed
 
-### Log_IP
+### Log_Network
 The IP address associated with a log entry (where relevant).
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-Log_ID    | Integer  | Foreign Key to the ID field of the Log table (Primary Key)
-IPAddress | String   | IP address from the moodle log for the action
+ID        | Integer  | Auto-incrementing Primary Key
+Name      | String   | The name of the organization that owns the network
 
 ## Activity Data Tables
 
