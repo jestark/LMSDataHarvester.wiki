@@ -63,7 +63,7 @@ Identifying student information.
 **Field**   | **Type** | **Description**
 ----------- | -------- | --------------------
 ID          | Integer  | Auto-incrementing Primary Key
-Username    | Char[8]  | Student's Login ID
+Username    | String   | Student's Login ID
 First_Name  | String   | Student's Given (First) name
 Last_Name   | String   | Student's surname
 
@@ -98,15 +98,19 @@ Name      | String   | Name of the Semester
 **Note:** This table represents an enumeration, with the values: FALL, WINTER and SPRING.
 
 ### Activity
-All of the components that can make up a course.
+All of the components of a particular course.
 
-**Field** | **Type** | **Description**
---------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Source_ID | Integer  | Foreign key to the ID field of the Activity_Source table
-Name      | String   | Name of the item (i.e. the corresponding moodle module)
+**Field**        | **Type** | **Description**
+---------------- | -------- | ---------------
+ID               | Integer  | Auto-Incrementing Primary Key
+Course_ID        | Integer  | Foreign Key to the ID field of the Course table
+Activity_Type_ID | Integer  | Foreign Key to the ID field of the Activity_Type table
 
-**Note:** For data coming from moodle the Activity name must match the moodle module name.
+### Activity_Stealth
+
+**Field**   | **Type** | **Description**
+----------- | -------- | ---------------
+ID          | Integer  | Foreign Key to the ID field of the Activity table
 
 ### Activity_Source
 The list of sources for activity data.
@@ -116,25 +120,16 @@ The list of sources for activity data.
 ID        | Integer  | Auto-incrementing Primary Key
 Name      | String   | The name of the source of the activity data
 
-### Activity_Action
-The list of actions that can be performed, with the corresponding module.
+### Activity_Type
+All of the components that can make up a course.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
 ID        | Integer  | Auto-incrementing Primary Key
-Name      | String   | Name of the action (corresponding to the moodle log)
+Source_ID | Integer  | Foreign key to the ID field of the Activity_Source table
+Name      | String   | Name of the item (i.e. the corresponding moodle module)
 
-### Activity_Instance
-All of the components of a particular course.
-
-**Field**   | **Type** | **Description**
------------ | -------- | ---------------
-ID          | Integer  | Auto-Incrementing Primary Key
-Course_ID   | Integer  | Foreign Key to the ID field of the Course table
-Instance_ID | Integer  | Foreign Key to the ID field of the Activity_Instance table
-Stealth     | Boolean  | Is this activity on that was added automatically by moodle
-
-Most of the components will have additional information stored in the relevant activity data table.  A few components (usually moodle internal components), will not have extra data.  In most cases these extra components will be flagged as __stealth__.
+**Note:** For data coming from moodle the Activity name must match the moodle module name.
 
 ### Enrolment
 The list of participants in a course.
@@ -167,6 +162,14 @@ Instance_ID  | Integer  | Foreign Key to the ID field of the Activity_Instance t
 Grade        | Integer  | The students grade for the item
 
 **Note:** The enrolment id and the instance id form a composite primary key for this table.
+
+### Log_Action
+The list of actions that can be performed, with the corresponding module.
+
+**Field** | **Type** | **Description**
+--------- | -------- | ---------------
+ID        | Integer  | Auto-incrementing Primary Key
+Name      | String   | Name of the action (corresponding to the moodle log)
 
 ### Log
 All actions recorded for a particular participant and an instance of an activity.
