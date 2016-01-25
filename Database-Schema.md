@@ -172,7 +172,7 @@ id        | Integer  | Auto-incrementing Primary Key
 name      | String   | Name of the action (corresponding to the moodle log)
 
 ### Log_Network
-The IP address associated with a log entry (where relevant).
+The nwtwork associated with a log entry.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
