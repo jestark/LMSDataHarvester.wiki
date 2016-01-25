@@ -77,89 +77,89 @@ Enrolment_ID | Integer  | "Foreign Key" to the ID field of the enrolment table
 
 # Course Database
 ## Core Tables
-### Course
-Information on the course offerings.
-
-**Field** | **Type** | **Description**
---------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Name      | String   | Name of the course
-Semester  | Integer  | Foreign key to the ID field of the Course_Semester table
-Year      | Integer  | Year in which the course was offered
-
 ### Course_Semester
 The semester in which a course is offered.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Name      | String   | Name of the Semester
+id        | Integer  | Auto-incrementing Primary Key
+name      | String   | Name of the Semester
 
 **Note:** This table represents an enumeration, with the values: FALL, WINTER and SPRING.
 
-### Activity
-All of the components of a particular course.
+### Course
+Information on the course offerings.
 
-**Field**        | **Type** | **Description**
----------------- | -------- | ---------------
-ID               | Integer  | Auto-Incrementing Primary Key
-Course_ID        | Integer  | Foreign Key to the ID field of the Course table
-Activity_Type_ID | Integer  | Foreign Key to the ID field of the Activity_Type table
-
-### Activity_Stealth
-
-**Field**   | **Type** | **Description**
------------ | -------- | ---------------
-ID          | Integer  | Foreign Key to the ID field of the Activity table
+**Field** | **Type** | **Description**
+--------- | -------- | ---------------
+id        | Integer  | Auto-incrementing Primary Key
+semester  | Integer  | Foreign key to the ID field of the Course_Semester table
+year      | Integer  | Year in which the course was offered
+name      | String   | Name of the course
 
 ### Activity_Source
 The list of sources for activity data.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Name      | String   | The name of the source of the activity data
+id        | Integer  | Auto-incrementing Primary Key
+name      | String   | The name of the source of the activity data
 
 ### Activity_Type
 All of the components that can make up a course.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Source_ID | Integer  | Foreign key to the ID field of the Activity_Source table
-Name      | String   | Name of the item (i.e. the corresponding moodle module)
+id        | Integer  | Auto-incrementing Primary Key
+source_id | Integer  | Foreign key to the ID field of the Activity_Source table
+name      | String   | Name of the item (i.e. the corresponding moodle module)
 
 **Note:** For data coming from moodle the Activity name must match the moodle module name.
 
-### Enrolment
-The list of participants in a course.
+### Activity
+All of the components of a particular course.
 
-**Field** | **Type** | **Description**
---------- | -------- | ---------------
-ID        | Integer  | Random integer value, Primary Key
-Course_ID | Integer  | Foreign Key to the ID field of the Course table
-Role_ID   | Integer  | Foreign Key to the ID field of the Enrolment_Role table
-Grade     | Integer  | The student's final grade in the course
-Usable    | Boolean  | Indicator if the student has given permission to use their data
+**Field**        | **Type** | **Description**
+---------------- | -------- | ---------------
+id               | Integer  | Auto-Incrementing Primary Key
+course_id        | Integer  | Foreign Key to the ID field of the Course table
+activity_type_id | Integer  | Foreign Key to the ID field of the Activity_Type table
 
-**Note:** The ID field of the enrolment table must be randomly generated with a large range in order to obscure the identity of the participant represented by the enrolment.
+### Activity_Stealth
+
+**Field**   | **Type** | **Description**
+----------- | -------- | ---------------
+id          | Integer  | Foreign Key to the ID field of the Activity table
 
 ### Enrolment_Role
 The list of roles that a participant can have in a course.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Name      | String   | Name of the Role (instructor, TA, Student, etc.)
+id        | Integer  | Auto-incrementing Primary Key
+name      | String   | Name of the Role (instructor, TA, Student, etc.)
+
+### Enrolment
+The list of participants in a course.
+
+**Field** | **Type** | **Description**
+--------- | -------- | ---------------
+id        | Integer  | Random integer value, Primary Key
+course_id | Integer  | Foreign Key to the ID field of the Course table
+role_id   | Integer  | Foreign Key to the ID field of the Enrolment_Role table
+grade     | Integer  | The student's final grade in the course
+usable    | Boolean  | Indicator if the student has given permission to use their data
+
+**Note:** The ID field of the enrolment table must be randomly generated with a large range in order to obscure the identity of the participant represented by the enrolment.
 
 ### Enrolment_Activity_Grade
 Grades recorded for individual activities completed by each student.
 
 **Field**    | **Type** | **Description**
 ------------ | -------- | ---------------
-Enrolment_ID | Integer  | Foreign Key to the ID field of the Enrolment table
-Instance_ID  | Integer  | Foreign Key to the ID field of the Activity_Instance table
-Grade        | Integer  | The students grade for the item
+enrolment_id | Integer  | Foreign Key to the ID field of the Enrolment table
+activity_id  | Integer  | Foreign Key to the ID field of the Activity_Instance table
+grade        | Integer  | The students grade for the item
 
 **Note:** The enrolment id and the instance id form a composite primary key for this table.
 
@@ -168,28 +168,28 @@ The list of actions that can be performed, with the corresponding module.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Name      | String   | Name of the action (corresponding to the moodle log)
-
-### Log
-All actions recorded for a particular participant and an instance of an activity.
-
-**Field**    | **Type** | **Description**
------------- | -------- | ---------------
-ID           | Integer  | Auto-incrementing Primary Key
-Enrolment_ID | Integer  | Foreign Key to the ID field of the Enrolment table
-Instance_ID  | Integer  | Foreign Key to the ID field of the Activity_Instance table
-Action_ID    | Integer  | Foreign Key to the ID field of the Activity_Action table
-Network_ID   | Integer  | Foreign Key to the ID field of the Log_Network table
-Time         | Time     | Time (including the date) at which the action was performed
+id        | Integer  | Auto-incrementing Primary Key
+name      | String   | Name of the action (corresponding to the moodle log)
 
 ### Log_Network
 The IP address associated with a log entry (where relevant).
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Primary Key
-Name      | String   | The name of the organization that owns the network
+id        | Integer  | Auto-incrementing Primary Key
+name      | String   | The name of the organization that owns the network
+
+### Log
+All actions recorded for a particular participant and an instance of an activity.
+
+**Field**    | **Type** | **Description**
+------------ | -------- | ---------------
+id           | Integer  | Auto-incrementing Primary Key
+enrolment_id | Integer  | Foreign Key to the ID field of the Enrolment table
+activity_id  | Integer  | Foreign Key to the ID field of the Activity_Instance table
+action_id    | Integer  | Foreign Key to the ID field of the Activity_Action table
+network_id   | Integer  | Foreign Key to the ID field of the Log_Network table
+time         | Time     | Time (including the date) at which the action was performed
 
 ## Activity Data Tables
 
@@ -202,26 +202,26 @@ By default, the activity data tables and the sub-activity data tables only store
 ### Activity_Moodle_Assign
 Data from the moodle assign module.
 
-**Field**   | **Type** | **Description**
------------ | -------- | ---------------
-Instance_ID | Integer  | Foreign Key to the ID field of the Activity_Instance table (Primary Key)
-Name        | String   | Name of the Assignment
+**Field** | **Type** | **Description**
+--------- | -------- | ---------------
+id        | Integer  | Foreign Key to the ID field of the Activity_Instance table (Primary Key)
+name      | String   | Name of the Assignment
 
 ### Activity_Moodle_Book
 Data from the moodle book module.
 
-**Field**   | **Type** | **Description**
------------ | -------- | ---------------
-Instance_ID | Integer  | Foreign Key to the ID field of the Activity_Instance table (Primary Key)
-Name        | String   | Name of the Book
+**Field** | **Type** | **Description**
+--------- | -------- | ---------------
+id        | Integer  | Foreign Key to the ID field of the Activity_Instance table (Primary Key)
+name      | String   | Name of the Book
 
 #### Activity_Moodle_Book_Chapter
 Data for chapters in the moodle book module.
 
 **Field** | **Type** | **Description**
 --------- | -------- | ---------------
-ID        | Integer  | Auto-incrementing Discriminator (Primary Key)
-Book_ID   | Integer  | Foreign Key to the ID field of the Activity_Moodle_Book table
-Title     | String   | Title of the chapter
+id        | Integer  | Auto-incrementing Discriminator (Primary Key)
+book_id   | Integer  | Foreign Key to the ID field of the Activity_Moodle_Book table
+name      | String   | Title of the chapter
 
 **Note:** To simplify the implementation of the sub-activity data tables the ID field is specified as the primary key, rather than as discriminator coupled with the instance ID to form a composite primary key.  Since PostgreSQL (and some other databases) have facilities to generate table unique primary keys, it is simpler to use that facility for the ID field rather than using ID field as a true discriminator (which would involve keeping a new count for each instance).
