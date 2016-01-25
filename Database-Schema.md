@@ -78,8 +78,10 @@ user_id      | Integer  | Foreign Key to the ID field of the users table
 enrolment_id | Integer  | "Foreign Key" to the ID field of the enrolment table
 
 # Course Database
-## Core Tables
-### course_semester
+
+All of the non-user identifying data is stored in the course database.
+
+## course_semester
 The semester in which a course is offered.
 
 **Field** | **Type** | **Description**
@@ -89,7 +91,7 @@ name      | String   | Name of the Semester
 
 **Note:** This table represents an enumeration, with the values: FALL, WINTER and SPRING.
 
-### course
+## course
 Information on the course offerings.
 
 **Field** | **Type** | **Description**
@@ -99,7 +101,7 @@ semester  | Integer  | Foreign key to the ID field of the Course_Semester table
 year      | Integer  | Year in which the course was offered
 name      | String   | Name of the course
 
-### activity_source
+## activity_source
 The list of sources for activity data.
 
 **Field** | **Type** | **Description**
@@ -107,7 +109,7 @@ The list of sources for activity data.
 id        | Integer  | Auto-incrementing Primary Key
 name      | String   | The name of the source of the activity data
 
-### activity_type
+## activity_type
 All of the components that can make up a course.
 
 **Field** | **Type** | **Description**
@@ -118,7 +120,7 @@ name      | String   | Name of the item (i.e. the corresponding moodle module)
 
 **Note:** For data coming from moodle the activity name must match the moodle module name.
 
-### activity
+## activity
 All of the components of a particular course.
 
 **Field** | **Type** | **Description**
@@ -127,14 +129,14 @@ id        | Integer  | Auto-incrementing Primary Key
 course_id | Integer  | Foreign Key to the ID field of the Course table
 type_id   | Integer  | Foreign Key to the ID field of the Activity_Type table
 
-### activity_stealth
+## activity_stealth
 Activities for which there is no actual data.  These are activity entries that show up in the log, but are not actual activities.
 
 **Field**   | **Type** | **Description**
 ----------- | -------- | ---------------
 id          | Integer  | Foreign Key to the ID field of the Activity table
 
-### enrolment_role
+## enrolment_role
 The list of roles that a participant can have in a course.
 
 **Field** | **Type** | **Description**
@@ -142,7 +144,7 @@ The list of roles that a participant can have in a course.
 id        | Integer  | Auto-incrementing Primary Key
 name      | String   | Name of the Role (instructor, TA, Student, etc.)
 
-### enrolment
+## enrolment
 The list of participants in a course.
 
 **Field** | **Type** | **Description**
@@ -155,7 +157,7 @@ usable    | Boolean  | Indicator if the student has given permission to use thei
 
 **Note:** The ID field of the enrolment table must be randomly generated with a large range in order to obscure the identity of the participant represented by the enrolment.
 
-### enrolment_activity_grade
+## enrolment_activity_grade
 Grades recorded for individual activities completed by each student.
 
 **Field**    | **Type** | **Description**
@@ -166,7 +168,7 @@ grade        | Integer  | The students grade for the item
 
 **Note:** The enrolment id and the instance id form a composite primary key for this table.
 
-### log_action
+## log_action
 The list of actions that can be performed, with the corresponding module.
 
 **Field** | **Type** | **Description**
@@ -174,7 +176,7 @@ The list of actions that can be performed, with the corresponding module.
 id        | Integer  | Auto-incrementing Primary Key
 name      | String   | Name of the action (corresponding to the moodle log)
 
-### log_network
+## log_network
 The network from which a logged activity originated.  Moodle stores the IP address for the originating event, which could be used to identify the student.  This table store the name of the network owner, instead of the IP address.
 
 **Field** | **Type** | **Description**
@@ -182,7 +184,7 @@ The network from which a logged activity originated.  Moodle stores the IP addre
 id        | Integer  | Auto-incrementing Primary Key
 name      | String   | The name of the organization that owns the network
 
-### log
+## log
 All actions recorded for a particular participant and an instance of an activity.
 
 **Field**    | **Type** | **Description**
