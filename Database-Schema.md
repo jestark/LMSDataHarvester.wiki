@@ -220,7 +220,7 @@ Data from the moodle book module.
 id        | Integer  | Foreign Key to the ID field of the Activity_Instance table (Primary Key)
 name      | String   | Name of the Book
 
-#### activity_moodle_book_chapter
+### activity_moodle_book_chapter
 Data for chapters in the moodle book module.
 
 **Field** | **Type** | **Description**
@@ -231,7 +231,7 @@ name      | String   | Title of the chapter
 
 **Note:** To simplify the implementation of the sub-activity data tables the ID field is specified as the primary key, rather than as discriminator coupled with the instance ID to form a composite primary key.  Since PostgreSQL (and some other databases) have facilities to generate table unique primary keys, it is simpler to use that facility for the ID field rather than using ID field as a true discriminator (which would involve keeping a new count for each instance).
 
-#### log_moodle_book_chapter
+### log_moodle_book_chapter
 Relationship between the activity_moodle_book and the log entry.  A many-to-one relationship exists between the log and the sub-activity, where a sub-activity instance could be referenced by multiple log entries.  Since the sub-activities are spread across many different tables (and many log entries will not reference any sub-activities), the relationship is implemented as a series of relationship tables with one relationship table per sub-activity.
 
 **Field**  | **Type** | **Description**
