@@ -40,9 +40,25 @@ Apache Commons CSV is used by the Extractor class to read registration data from
 
 ### [Postgresql](http://www.postgresql.org)
 
+Postgresql is used for both the source and destination databases.  The databases are accessed through the Java Persistence API.  It is possible to use a different RDBMS for either or both of source and destination databases, by updating the JPA configuration.  The process for changing the RDBMS for the source and destination databases is discussed below.
+
 #### Source Database
 
+Any database supported by Moodle can be used as the input database, as long as it has a JDBC driver.  To use a database other than Postgresql for the source data the following things must be done:
+
+* Provide a JDBC driver for the new database
+* Update the URL in the input profile to use the new JDBC driver
+* Update persistence.xml
+
 #### Destination Database
+
+The schema of the destination database was designed against Postgresql and uses Postgresql's bigserial datatype (an auto-incrementing integer) for the id field of most of the tables.  Postgesql can be replaced with another database if that database supports foreign key constraints and a method of automatically assigning id numbers which in turn is supported by the JPA implementation. If both of these constrains can be met then the following steps need to be taken to replace Postgresql with the new database:
+
+* Provide a JDBC driver for the new database
+* Update the URL in the input profile to use the new JDBC driver
+* Update persistence.xml
+* Port the schema to the new database
+* Update the id entries in the mapping files to reflect any changes to the schema
 
 ### [Hibernate](http://hibernate.org/orm/)
 
