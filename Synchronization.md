@@ -49,7 +49,7 @@ both elements would be independent, one of the elements is arbitrarily chosen to
 be the dependent element.  The dependent element is responsible for creating
 the relationship between the two elements.
 
-![Dependency Graph](http://github.com/jestark/LMSDataHarvester/blob/master/doc/Dependency%20Graph.png)
+![Dependency Graph](https://github.com/jestark/LMSDataHarvester/blob/master/doc/Dependency%20Graph.png)
 
 A level ordering of the dependency graph is used to determine the sort order of
 the element classes.  Within a level, the classes are sorted by name.  Since the
