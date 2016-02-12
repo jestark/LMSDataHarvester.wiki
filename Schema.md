@@ -204,27 +204,28 @@ The list of participants in a course.
 
 **Field**  | **Type** | **Description**
 ---------- | -------- | ---------------
-id         | Integer  | Random integer value, Primary Key
+id         | Integer  | Auto-incrementing Primary Key
 course\_id | Integer  | Foreign Key to the ID field of the course table
 role\_id   | Integer  | Foreign Key to the ID field of the enrolment\_role table
 grade      | Integer  | The student's final grade in the course
 usable     | Boolean  | Indicator if the student has given permission to use their data
 
-**Note:** The ID field of the enrolment table must be randomly generated with a
-large range in order to obscure the identity of the participant represented by
-the enrolment.
+**Note:** The grade field is allowed to be null.
 
 ## enrolment\_activity\_grade
 Grades recorded for individual activities completed by each student.
 
 **Field**     | **Type** | **Description**
 ------------- | -------- | ---------------
+id            | Integer  | Auto-incrementing Primary Key
 enrolment\_id | Integer  | Foreign Key to the ID field of the enrolment table
 activity\_id  | Integer  | Foreign Key to the ID field of the activity table
 grade         | Integer  | The students grade for the item
 
-**Note:** The enrolment id and the instance id form a composite primary key for
-this table.
+**Note:** The combination of the *enrolment_id* and *activity_id* fields is
+unique.  Normally these two fields would be used to form a composite primary
+key, however composite primary keys cause problems with the object model, so
+an auto-incrementing key is used here instead.
 
 ## log\_action
 The list of actions that can be performed, with the corresponding module.
