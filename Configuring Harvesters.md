@@ -15,7 +15,7 @@ type, followed by a **course** block.
 
 ###datastore
 The **datastore** tag contains a URI pointing to the
-[[Configuring Profiles|Profile configuration]] for the specified data-store.
+[[Configuring Profiles|Profile Configuration]] for the specified data-store.
 There are three types of data-stores for which a profile must be specified:
 
 * *input*:  The data-store from which the course data is loaded
