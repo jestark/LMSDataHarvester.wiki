@@ -67,7 +67,7 @@ from a given database are stored in the persistence context for the associated
 JPA entity-manager.  Query performance is directly affected by the number of
 element instances in the persistence context.  With a larger persistence context
 queries take longer to execute.  The query performance appears to have
-polynomial time complexity relative to the number of elements in the persistence
+quadratic time complexity relative to the number of elements in the persistence
 context.  For a large dataset (about a million elements) synchronization would
 take at least a week to complete.
 
